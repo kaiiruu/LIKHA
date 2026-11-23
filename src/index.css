@@ -136,7 +136,7 @@ main{min-height:70vh}
 .side{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink)}
 .side>img,.side>.scene{width:100%;height:260px;object-fit:cover;object-position:top}
 .side>div{padding:24px;display:flex;flex-direction:column;gap:14px}
-.side.fix>img{height:auto;aspect-ratio:1/1}
+.side>img.pic{height:auto;aspect-ratio:1/1;object-position:75% center}
 .ring{width:210px;height:210px;border-radius:50%;border:2px solid var(--amber);display:grid;place-content:center;text-align:center;flex:none}
 .ring b{font:500 3.4rem 'Cormorant Garamond',serif;color:var(--gold)}
 .res{display:flex;gap:clamp(24px,5vw,56px);align-items:center;flex-wrap:wrap}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { html } from '../lib/html.js';
-import { Scene } from '../components/Scene.jsx';
+import heroImg from '../assets/hero.jpg';
 import { Arw } from '../components/Icons.jsx';
 import { Q, TIERS } from '../data/trial.js';
 import { byName } from '../data/entries.js';
@@ -36,5 +36,5 @@ export function Trial(){
     <div class="qlay"><div><div class="eb">${q.c}</div><h2>${q.q}</h2><p style=${{fontSize:'.85rem',marginBottom:22}}>Choose one answer.</p>
       ${q.o.map((o,k)=>html`<button key=${k} disabled=${chk} class=${'opt'+(!chk&&sel===k?' sel':'')+(chk&&k===q.a?' ok':'')+(chk&&k===sel&&k!==q.a?' bad':'')} aria-pressed=${sel===k} onClick=${()=>setSel(k)}><span class="l">${'ABCD'[k]}</span>${o}<span class="m" aria-hidden="true">${chk&&k===q.a?'✓':chk&&k===sel?'✕':''}</span></button>`)}
       ${!chk?html`<div style=${{display:'flex',gap:18,alignItems:'center',marginTop:28,flexWrap:'wrap'}}><button class="btn" disabled=${sel===null} onClick=${check}>Check answer</button><span style=${{fontSize:'.8rem'}}>${sel===null?'Select an answer to continue':'Ready when you are'}</span></div>`:html`<p style=${{fontSize:'.85rem',marginTop:26}}>${ans[i]?'Answer recorded. Your journey continues.':'A new story learned is a step forward.'}</p>`}</div>
-    <div class="side" aria-live="polite">${!chk?html`<${Scene}/><div><h3>Listen closely to the stories.</h3><p style=${{fontSize:'.88rem'}}>Each answer reveals a little more of our world.</p></div>`:html`<img src=${en.img} alt=${en.name} style=${{objectPosition:'center 20%'}}/><div><h3 style=${{color:ans[i]?'#7fd096':'var(--gold)'}}>${ans[i]?'✓ Correct. Well remembered.':'✕ Not quite. Keep exploring.'}</h3><p style=${{color:'var(--white)',fontSize:'1.1rem'}}>The answer is ${q.o[q.a]}.</p><p style=${{fontSize:'.9rem'}}>${q.x}</p><a class="lnk" href=${'#'+prof(en)}>Read the ${en.name} story →</a><button class="btn" onClick=${next}>${i===Q.length-1?'See results':'Next question'} <${Arw}/></button></div>`}</div></div></div></main>`;
+    <div class="side" aria-live="polite">${!chk?html`<img class="pic" src=${heroImg} alt=""/><div><h3>Listen closely to the stories.</h3><p style=${{fontSize:'.88rem'}}>Each answer reveals a little more of our world.</p></div>`:html`<img src=${en.img} alt=${en.name} style=${{objectPosition:'center 20%'}}/><div><h3 style=${{color:ans[i]?'#7fd096':'var(--gold)'}}>${ans[i]?'✓ Correct. Well remembered.':'✕ Not quite. Keep exploring.'}</h3><p style=${{color:'var(--white)',fontSize:'1.1rem'}}>The answer is ${q.o[q.a]}.</p><p style=${{fontSize:'.9rem'}}>${q.x}</p><a class="lnk" href=${'#'+prof(en)}>Read the ${en.name} story →</a><button class="btn" onClick=${next}>${i===Q.length-1?'See results':'Next question'} <${Arw}/></button></div>`}</div></div></div></main>`;
 }
