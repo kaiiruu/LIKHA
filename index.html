@@ -7,8 +7,33 @@
 <meta name="description" content="An illustrated archive of Philippine myths, creatures, deities and spirits." />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&family=Noto+Sans+Tagalog&display=swap" rel="stylesheet" />
+<style>
+/* loading screen: inline so it paints before the app bundle */
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#091611;color:#EDB054;transition:opacity .6s ease,visibility 0s linear .6s}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#loader .ld-sun{width:84px;height:84px;animation:ld-spin 14s linear infinite,ld-pulse 2.4s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(237,176,84,.45))}
+#loader b{display:block;font:500 clamp(2.4rem,9vw,3.2rem)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em;color:#FFCF7A;text-indent:.14em;text-align:center}
+#loader small{display:block;margin-top:10px;font:500 .72rem/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:#C9CCB2;text-indent:.3em;text-align:center}
+#loader .ld-bar{width:min(180px,48vw);height:2px;border-radius:2px;background:rgba(237,176,84,.2);overflow:hidden}
+#loader .ld-bar i{display:block;width:40%;height:100%;border-radius:2px;background:linear-gradient(90deg,transparent,#FFCF7A,transparent);animation:ld-slide 1.3s ease-in-out infinite}
+#loader .ld-in{opacity:0;transform:translateY(8px);animation:ld-in .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes ld-spin{to{transform:rotate(360deg)}}
+@keyframes ld-pulse{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes ld-slide{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+@keyframes ld-in{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#loader .ld-sun{animation:none}#loader .ld-bar i{animation:none;width:100%;opacity:.6}#loader .ld-in{animation:none;opacity:1;transform:none}#loader{transition-duration:.3s}}
+html.loading{overflow:hidden}
+/* hold the page's entrance animations until the loader is gone */
+html.loading .page,html.loading .rv{animation-play-state:paused!important}
+</style>
+<script>document.documentElement.classList.add('loading')</script>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite" aria-label="Loading LIKHA">
+  <svg class="ld-sun" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="18" cy="18" r="5.5"/><path d="M18 3v5M18 28v5M3 18h5M28 18h5M7.4 7.4l3.5 3.5M25.1 25.1l3.5 3.5M7.4 28.6l3.5-3.5M25.1 10.9l3.5-3.5"/></svg>
+  <div class="ld-in" style="animation-delay:.15s"><b>LIKHA</b><small>Philippine Mythology Archive</small></div>
+  <div class="ld-bar ld-in" style="animation-delay:.3s" aria-hidden="true"><i></i></div>
+</div>
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
