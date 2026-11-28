@@ -168,6 +168,7 @@ main{min-height:70vh}
 
 /* phone layout */
 @media(max-width:760px){
+.frame{display:none}
 .hero::after{background:linear-gradient(180deg,rgba(9,22,17,.38) 0,rgba(9,22,17,.84) 100%)}
 .hero .hero-bg{object-position:70% center}
 .hero .wrap{padding-top:44px;padding-bottom:64px}
