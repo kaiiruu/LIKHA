@@ -24,8 +24,14 @@ export default function App(){
     let t;
     const f=()=>{
       clearTimeout(t);setOut(true);
-      const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:220;
-      t=setTimeout(()=>{setR(R());window.scrollTo({top:0,left:0,behavior:'instant'});setOut(false)},ms);
+      const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?180:220;
+      t=setTimeout(()=>{
+        setR(R());
+        // html has scroll-behavior:smooth; switch it off for the jump. (behavior:'instant' throws on older iOS Safari, which left the page stuck at opacity 0)
+        const de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';
+        window.scrollTo(0,0);de.style.scrollBehavior=sb;
+        setOut(false);
+      },ms);
     };
     addEventListener('hashchange',f);
     return()=>{removeEventListener('hashchange',f);clearTimeout(t)};
