@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { html } from '../lib/html.js';
 import heroImg from '../assets/hero.jpg';
-import { Scene } from '../components/Scene.jsx';
 import { Arw } from '../components/Icons.jsx';
 import { Grid } from '../components/Card.jsx';
 import { E, byName } from '../data/entries.js';
@@ -21,6 +20,6 @@ export function Home({fav,tog}){
     <div class="three">
       <div class="tile"><img src=${byName('Bathala').img} alt=""/><div><span class="eb">The knowledge quest</span><h3>Trial of the Ancestors</h3><p>Ten questions. Centuries of stories.<br/>How well do you know our mythology?</p><a class="btn" href="#trial">Begin the trial <${Arw}/></a></div></div>
       <div class="tile"><img src=${byName('Bakunawa').img} alt="" style=${{objectPosition:'center 20%'}}/><div><span class="eb">Question what you know</span><h3>Myth or Misinformation?</h3><p>Folklore, cultural history, or a modern retelling?<br/>Look closer at the stories we share.</p><a class="btn" href="#myth-or-fact">Explore the claims <${Arw}/></a></div></div>
-      <div class="tile"><${Scene}/><div><span class="eb">Your personal field journal</span><h3>My Discoveries</h3><p>Keep track of the stories you’ve explored.<br/>Your saved legends, all in one place.</p><a class="btn" href="#my-discoveries">View discoveries <${Arw}/></a></div></div>
+      <div class="tile"><img src=${heroImg} alt="" style=${{objectPosition:'center 20%'}}/><div><span class="eb">Your personal field journal</span><h3>My Discoveries</h3><p>Keep track of the stories you’ve explored.<br/>Your saved legends, all in one place.</p><a class="btn" href="#my-discoveries">View discoveries <${Arw}/></a></div></div>
     </div></div></section></main>`;
 }
