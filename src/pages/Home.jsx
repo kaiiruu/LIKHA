@@ -14,7 +14,7 @@ export function Home({fav,tog}){
     <a class="btn" style=${{marginTop:32}} href="#atlas">Explore the archive <${Arw}/></a></div><div class="dia" aria-hidden="true">${'◇ '.repeat(60)}</div></section>
   <section class="sec"><div class="wrap">
     <div class="row"><div><h2>Featured legends</h2><p class="lead" style=${{marginTop:8}}>Meet the keepers of forests, skies, and everything in between.</p></div>
-      <div class="ra" style=${{textAlign:'right'}}><div class="arrows"><button aria-label="Previous legends" onClick=${()=>setP((p+1)%2)}>‹</button><span style=${{fontSize:'.75rem'}}>${p+1} / 2</span><button aria-label="Next legends" onClick=${()=>setP((p+1)%2)}>›</button></div><a class="lnk" href="#atlas" style=${{display:'block',marginTop:10}}>View all →</a></div></div>
+      <div class="ra" style=${{textAlign:'right'}}><div class="arrows"><button aria-label="Previous legends" onClick=${()=>setP(p === 0 ? 1 : 0)}>‹</button><span style=${{fontSize:'.75rem'}}>${p+1} / 2</span><button aria-label="Next legends" onClick=${()=>setP((p+1)%2)}>›</button></div><a class="lnk" href="#atlas" style=${{display:'block',marginTop:10}}>View all →</a></div></div>
     <${Grid} list=${E.slice(p*4,p*4+4)} fav=${fav} tog=${tog}/></div></section>
   <section class="sec" style=${{paddingTop:0}}><div class="wrap"><h2>Let curiosity lead the way</h2><p class="lead" style=${{marginTop:8}}>Go beyond the story. Put your knowledge to the test.</p>
     <div class="three">

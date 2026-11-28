@@ -3,7 +3,18 @@ const slug = (n) => n.toLowerCase().replace(/ /g, '-');
 const IMG = Object.fromEntries(Object.entries(files).map(([p, u]) => [p.split('/').pop().replace('.jpg', ''), u]));
 
 const CAT={Creature:'Creatures',Shapeshifter:'Creatures',Giant:'Creatures','Water creature':'Creatures','Magic practitioner':'Creatures',Deity:'Deities',Spirit:'Spirits','Fire spirit':'Spirits',Ghost:'Spirits'};
-const ISL={Luzon:'Luzon',Visayas:'Visayas',Mindanao:'Mindanao',Ilocos:'Luzon',Bataan:'Luzon'};
+const ISL={Luzon:'Luzon',Visayas:'Visayas',Mindanao:'Mindanao',Ilocos:'Luzon',Bataan:'Luzon',Philippines:'Archipelago'};
+
+// Controlled archetypes: celestial, nature, aquatic, earth, shadow
+const ARCH={
+  'Bathala':'celestial','Santelmo':'celestial',
+  'Maria Makiling':'nature','Diwata':'nature','Tikbalang':'nature','Batibat':'nature','Engkanto':'nature',
+  'Bakunawa':'aquatic','Sirena':'aquatic','Siyokoy':'aquatic',
+  'Kapre':'earth','Duwende':'earth','Nuno sa Punso':'earth','Bungisngis':'earth',
+  'Aswang':'shadow','Manananggal':'shadow','Tiyanak':'shadow','Mangkukulam':'shadow',
+  'Mambabarang':'shadow','Multo':'shadow','Wak-Wak':'shadow','Sigbin':'shadow'
+};
+
 const RAW=[
 ["Tikbalang","Forest trickster","Creature","Luzon","A horse-headed being said to wander the forests and mountains of the Philippines. In many Tagalog stories, the Tikbalang confuses travelers and leads them away from familiar paths.","Forests, mountains & misdirection","Agile,Elusive,Mischievous"],
 ["Bakunawa","The moon devourer","Creature","Visayas","A serpent or dragon in Visayan tellings that rises to threaten the moon. Its story is a traditional way of explaining eclipses.","The moon, the sea & eclipses","Vast,Hungry,Ancient"],
@@ -27,5 +38,21 @@ const RAW=[
 ["Sigbin","A shadow at your heels","Creature","Visayas","A creature of Visayan tales said to stalk quietly with its head held low, moving at night close to the shadows.","Night & shadows","Stealthy,Silent,Shadowy"],
 ["Batibat","Spirit of the sleeping tree","Spirit","Ilocos","A tree spirit in Ilocano tales, blamed for nightmares and heavy sleep, said to settle upon those who rest nearby.","Trees, sleep & nightmares","Heavy,Haunting,Rooted"],
 ["Bungisngis","The laughing giant","Giant","Bataan","A one-eyed giant of Philippine folklore, best known for its constant laughter.","Laughter & giants","Jovial,Towering,Strange"]];
-export const E=RAW.map((r,i)=>({i,id:'LK-'+String(i+1).padStart(3,'0'),name:r[0],tag:r[1],type:r[2],reg:r[3],desc:r[4],assoc:r[5],traits:r[6].split(','),cat:CAT[r[2]],isl:ISL[r[3]],img:IMG[slug(r[0])]}));
+
+export const E=RAW.map((r,i)=>({
+  i,
+  id:'LK-'+String(i+1).padStart(3,'0'),
+  name:r[0],
+  tag:r[1],
+  type:r[2],
+  reg:r[3],
+  desc:r[4],
+  assoc:r[5],
+  traits:r[6].split(','),
+  cat:CAT[r[2]],
+  isl:ISL[r[3]],
+  archetype:ARCH[r[0]]||'nature',
+  img:IMG[slug(r[0])]
+}));
+
 export const byName=n=>E.find(e=>e.name===n);

@@ -1,8 +1,57 @@
 import { html } from '../lib/html.js';
-import { Sun } from './Icons.jsx';
+import { Sun, DiamondGlyph } from './Icons.jsx';
 import { NAV } from '../lib/nav.js';
 
-export function Footer(){return html`<footer class="ft"><div class="wrap"><div class="fl">
-  <div><div class="logo"><${Sun}/><b>LIKHA</b></div><div class="tg">Keep the stories alive</div></div>
-  <nav>${NAV.slice(1).map(([p,t])=>html`<a key=${p} href=${'#'+p}>${t}</a>`)}</nav></div>
-  <p class="cp">© 2026 LIKHA · Philippine Myths & Legends</p></div></footer>`}
+export function Footer() {
+  return html`
+    <footer class="ft">
+      <!-- Ornamental codex divider rule -->
+      <div class="ft-divider" aria-hidden="true">
+        <span class="ft-line"></span>
+        <span class="ft-sigil"><${DiamondGlyph} size=${12}/></span>
+        <span class="ft-line"></span>
+      </div>
+
+      <div class="wrap">
+        <div class="fl">
+          <!-- Archive Branding & Purpose -->
+          <div class="ft-brand">
+            <div class="logo">
+              <div class="logo-emblem" aria-hidden="true">
+                <${Sun} size=${28}/>
+              </div>
+              <b>LIKHA</b>
+            </div>
+            <div class="tg">The Luminous Ancestral Codex</div>
+            <p class="ft-desc">
+              An illustrated sanctuary celebrating the enduring wonder of Philippine myths, spirits, and deities.
+            </p>
+          </div>
+
+          <!-- Archive Navigation -->
+          <div class="ft-nav-group">
+            <div class="ft-col-title">Archive Sections</div>
+            <nav class="ft-nav">
+              ${NAV.slice(1).map(
+                ([path, title]) => html`
+                  <a key=${path} href=${'#' + path}>
+                    <span class="ft-bullet" aria-hidden="true">◇</span>
+                    ${title}
+                  </a>
+                `
+              )}
+            </nav>
+          </div>
+        </div>
+
+        <!-- Cultural Preservation Note & Copyright -->
+        <div class="ft-bottom">
+          <p class="ft-cultural-note">
+            Preserving oral traditions through contemporary digital art. Stories belong to the living cultures of the Philippine archipelago.
+          </p>
+          <p class="cp">© 2026 LIKHA · Philippine Myths & Legends Archive</p>
+        </div>
+      </div>
+    </footer>
+  `;
+}

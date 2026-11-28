@@ -6,6 +6,7 @@ import { go } from './lib/nav.js';
 import { initReveal } from './lib/reveal.js';
 import { Header } from './components/Header.jsx';
 import { Footer } from './components/Footer.jsx';
+import { Scene } from './components/Scene.jsx';
 import { Home } from './pages/Home.jsx';
 import { Atlas } from './pages/Atlas.jsx';
 import { Profile } from './pages/Profile.jsx';
@@ -42,7 +43,11 @@ export default function App(){
   const see=i=>setSeen(s=>s[s.length-1]===i?s:[...s.filter(x=>x!==i),i]);
   const search=v=>{setF({q:v,cat:'All entries',reg:'All'});if(R()==='atlas')window.scrollTo(0,0);else go('atlas')};
   let pg;
-  if(r.startsWith('profile-')){const e=E[parseInt(r.slice(-3),10)-1];pg=e?html`<${Profile} e=${e} fav=${fav} tog=${tog} see=${see}/>`:html`<${Home} fav=${fav} tog=${tog}/>`}
+  if (r.startsWith('profile-')) {
+    const slug = r.replace('profile-', '').toLowerCase();
+    const e = E.find((x) => x.id.toLowerCase() === slug || x.name.toLowerCase().replace(/ /g, '-') === slug) || E[parseInt(r.slice(-3), 10) - 1];
+    pg = e ? html`<${Profile} e=${e} fav=${fav} tog=${tog} see=${see}/>` : html`<${Home} fav=${fav} tog=${tog}/>`;
+  }
   else if(r==='atlas')pg=html`<${Atlas} F=${F} setF=${setF} fav=${fav} tog=${tog}/>`;
   else if(r==='trial')pg=html`<${Trial}/>`;
   else if(r==='myth-or-fact')pg=html`<${Myth}/>`;
@@ -50,5 +55,10 @@ export default function App(){
   else if(r==='my-discoveries')pg=html`<${Disc} fav=${fav} seen=${seen} tog=${tog}/>`;
   else if(r==='about-us')pg=html`<${About}/>`;
   else pg=html`<${Home} fav=${fav} tog=${tog}/>`;
-  return html`<${Header} r=${r} onSearch=${search}/><div class=${'page'+(out?' out':'')} key=${r}>${pg}<${Footer}/></div>`;
+  return html`
+    <div class="codex-backdrop" aria-hidden="true"><${Scene}/></div>
+    <${Header} r=${r} onSearch=${search}/>
+    <div class=${'page' + (out ? ' out' : '')} key=${r}>${pg}<${Footer}/></div>
+  `;
 }
+

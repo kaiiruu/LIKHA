@@ -1,40 +1,484 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { html } from '../lib/html.js';
 import heroImg from '../assets/hero.jpg';
-import { Arw } from '../components/Icons.jsx';
+import { Arw, Sun, ShieldIcon, SparkleIcon, CheckIcon, CloseIcon, ScrollIcon, DiamondGlyph, CompassIcon } from '../components/Icons.jsx';
+import { Button, Badge, ProgressBar } from '../components/UI.jsx';
 import { Q, TIERS } from '../data/trial.js';
 import { byName } from '../data/entries.js';
 import { prof } from '../lib/nav.js';
+import { ST, SV } from '../lib/storage.js';
 
-export function Trial(){
-  const [s,setS]=useState('intro');const [i,setI]=useState(0);const [sel,setSel]=useState(null);const [chk,setChk]=useState(false);const [ans,setAns]=useState([]);
-  const q=Q[i];const en=byName(q.n);
-  const start=()=>{setS('quiz');setI(0);setSel(null);setChk(false);setAns([])};
-  const check=()=>{setChk(true);setAns([...ans,sel===q.a])};
-  const next=()=>{if(i===Q.length-1)setS('done');else{setI(i+1);setSel(null);setChk(false)}};
-  if(s==='intro')return html`<main class="sec"><div class="wrap"><div class="two" style=${{alignItems:'center'}}>
-    <div><div class="eb">The knowledge quest</div><h1 style=${{margin:'16px 0 24px'}}>Trial of the Ancestors</h1><h3 style=${{fontSize:'1.5rem',color:'var(--amber)',fontWeight:400}}>The stories have been passed down.<br/>Now, it’s your turn to remember.</h3>
-    <p class="lead" style=${{color:'var(--ice)'}}>Journey through the myths of our islands. Meet legendary beings, uncover their origins, and see how much you know.</p>
-    <div class="stats"><div><b>10</b><span>Questions</span></div><div><b>5 min</b><span>At your own pace</span></div><div><b>03</b><span>Island groups</span></div></div>
-    <button class="btn" onClick=${start}>Begin the trial <${Arw}/></button></div>
-    <div class="art" style=${{aspectRatio:'4/5',maxWidth:560,width:'100%',justifySelf:'center'}}><img src=${byName('Bathala').img} alt="Bathala, creator of the world"/></div></div></div></main>`;
-  if(s==='done'){
-    const sc=ans.filter(Boolean).length;const t=TIERS.find(x=>sc>=x[0]);const miss=Q.filter((_,k)=>!ans[k]);
-    return html`<main class="sec"><div class="wrap" style=${{maxWidth:1000}}>
-    <div style=${{textAlign:'center',marginBottom:44}}><div class="eb">The trial is complete</div><h1 style=${{fontSize:'clamp(2.2rem,6vw,3.4rem)',margin:'14px 0'}}>The stories live on through you.</h1><p>Every answer is another step into our shared imagination.</p></div>
-    <div class="pn"><div class="res"><div class="ring"><b>${sc} / 10</b><span class="eb">Your score</span></div><div><h2>${t[1]}</h2><p style=${{margin:'12px 0 20px'}}>${t[2]}</p><div class="bar" role="progressbar" aria-valuenow=${sc*10} aria-valuemin="0" aria-valuemax="100"><i style=${{width:sc*10+'%'}}></i></div>
-    <div class="rs"><span style=${{color:'var(--white)'}}>${String(sc).padStart(2,'0')} Correct</span><span style=${{color:'var(--amber)'}}>${String(10-sc).padStart(2,'0')} To rediscover</span><span>${sc*10}% accuracy</span></div><p style=${{fontSize:'.85rem'}}>There is always another story to discover.</p></div></div></div>
-    <div class="chips" style=${{justifyContent:'center',margin:'32px 0 56px'}}><button class="btn" onClick=${start}>Retake the trial <${Arw}/></button><a class="btn ghost" href="#atlas">Explore the atlas <${Arw}/></a></div>
-    ${miss.length>0&&html`<div class="eb">A second look</div><h2 style=${{margin:'10px 0 22px'}}>Return to the stories behind your missed answers.</h2>
-    <div class="three" style=${{marginTop:0}}>${miss.map(m=>{const x=byName(m.n);return html`<a key=${m.n} class="pn" href=${'#'+prof(x)} style=${{padding:'18px 22px',display:'flex',justifyContent:'space-between',alignItems:'center',borderRadius:12}}><span><h3>${x.name}</h3><small>${x.tag}</small></span><${Arw}/></a>`})}</div>`}
-    </div></main>`;
+const getTrialRank = (sc) => {
+  if (sc === 10) {
+    return {
+      title: 'Master of Legends',
+      rank: 'Grand Babaylan Chronicler',
+      desc: 'Every sacred story, remembered in radiant clarity. The ancestral memory lives strong within you.'
+    };
   }
-  return html`<main class="sec"><div class="wrap">
-    <div class="row" style=${{alignItems:'center'}}><span class="eb">The trial of the ancestors</span><button class="lnk" style=${{color:'var(--ice)'}} onClick=${()=>setS('intro')}>Leave the trial ×</button></div>
-    <div class="row" style=${{alignItems:'baseline',margin:'18px 0 10px'}}><h3 style=${{fontWeight:400}}>Question ${String(i+1).padStart(2,'0')}</h3><span style=${{fontSize:'.8rem'}}>${String(i+1).padStart(2,'0')} / 10</span></div>
-    <div class="bar"><i style=${{width:((i+(chk?1:0))/10*100)+'%'}}></i></div>
-    <div class="qlay"><div><div class="eb">${q.c}</div><h2>${q.q}</h2><p style=${{fontSize:'.85rem',marginBottom:22}}>Choose one answer.</p>
-      ${q.o.map((o,k)=>html`<button key=${k} disabled=${chk} class=${'opt'+(!chk&&sel===k?' sel':'')+(chk&&k===q.a?' ok':'')+(chk&&k===sel&&k!==q.a?' bad':'')} aria-pressed=${sel===k} onClick=${()=>setSel(k)}><span class="l">${'ABCD'[k]}</span>${o}<span class="m" aria-hidden="true">${chk&&k===q.a?'✓':chk&&k===sel?'✕':''}</span></button>`)}
-      ${!chk?html`<div style=${{display:'flex',gap:18,alignItems:'center',marginTop:28,flexWrap:'wrap'}}><button class="btn" disabled=${sel===null} onClick=${check}>Check answer</button><span style=${{fontSize:'.8rem'}}>${sel===null?'Select an answer to continue':'Ready when you are'}</span></div>`:html`<p style=${{fontSize:'.85rem',marginTop:26}}>${ans[i]?'Answer recorded. Your journey continues.':'A new story learned is a step forward.'}</p>`}</div>
-    <div class="side" aria-live="polite">${!chk?html`<img class="pic" src=${heroImg} alt=""/><div><h3>Listen closely to the stories.</h3><p style=${{fontSize:'.88rem'}}>Each answer reveals a little more of our world.</p></div>`:html`<img src=${en.img} alt=${en.name} style=${{objectPosition:'center 20%'}}/><div><h3 style=${{color:ans[i]?'#7fd096':'var(--gold)'}}>${ans[i]?'✓ Correct. Well remembered.':'✕ Not quite. Keep exploring.'}</h3><p style=${{color:'var(--white)',fontSize:'1.1rem'}}>The answer is ${q.o[q.a]}.</p><p style=${{fontSize:'.9rem'}}>${q.x}</p><a class="lnk" href=${'#'+prof(en)}>Read the ${en.name} story →</a><button class="btn" onClick=${next}>${i===Q.length-1?'See results':'Next question'} <${Arw}/></button></div>`}</div></div></div></main>`;
+  if (sc >= 8) {
+    return {
+      title: 'Keeper of Legends',
+      rank: 'Guardian of the Sacred Balete',
+      desc: 'A keen mind and a profound connection to the spirits and deities of our archipelago.'
+    };
+  }
+  if (sc >= 5) {
+    return {
+      title: 'Seeker of Stories',
+      rank: 'Seeker of the Ancient Mists',
+      desc: 'You walk the hidden paths with courage. Deeper folkloric secrets await your discovery.'
+    };
+  }
+  return {
+    title: 'Curious Wanderer',
+    rank: 'Wanderer of the Archipelago',
+    desc: 'Every great chronicler begins with a single step. Return to the codex to uncover more.'
+  };
+};
+
+export function Trial() {
+  const [s, setS] = useState('intro'); // 'intro' | 'quiz' | 'done'
+  const [i, setI] = useState(0);
+  const [sel, setSel] = useState(null);
+  const [chk, setChk] = useState(false);
+  const [ans, setAns] = useState([]);
+  const [best, setBest] = useState(() => ST('likha-trial-best', null));
+  const [isNewBest, setIsNewBest] = useState(false);
+
+  const q = Q[i];
+  const en = byName(q.n);
+
+  const start = () => {
+    setS('quiz');
+    setI(0);
+    setSel(null);
+    setChk(false);
+    setAns([]);
+    setIsNewBest(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const leave = () => {
+    setS('intro');
+    setI(0);
+    setSel(null);
+    setChk(false);
+    setAns([]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const check = () => {
+    if (sel === null) return;
+    const isCorrect = sel === q.a;
+    setChk(true);
+    setAns((prev) => [...prev, isCorrect]);
+  };
+
+  const next = () => {
+    if (i === Q.length - 1) {
+      // Completed all questions
+      const currentAns = [...ans];
+      // ans is already populated in check()
+      const sc = currentAns.filter(Boolean).length;
+      const rankInfo = getTrialRank(sc);
+
+      const prevBest = ST('likha-trial-best', null);
+      if (!prevBest || sc > (prevBest.score || 0)) {
+        const newBestRec = {
+          score: sc,
+          total: Q.length,
+          percent: Math.round((sc / Q.length) * 100),
+          title: rankInfo.title,
+          rank: rankInfo.rank,
+          date: new Date().toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' })
+        };
+        SV('likha-trial-best', newBestRec);
+        setBest(newBestRec);
+        setIsNewBest(true);
+      } else {
+        setBest(prevBest);
+        setIsNewBest(false);
+      }
+      setS('done');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      setI((prev) => prev + 1);
+      setSel(null);
+      setChk(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  /* --------------------------------------------------------------------------
+     SCREEN 1: INTRODUCTION SCREEN
+     -------------------------------------------------------------------------- */
+  if (s === 'intro') {
+    return html`
+      <main class="sec" id="main-content">
+        <div class="wrap">
+          <div class="challenge-intro-hero">
+            <div class="codex-emblem-seal" aria-hidden="true">
+              <${ShieldIcon} size=${56} className="text-gold"/>
+            </div>
+
+            <div class="codex-eyebrow">
+              <span class="eyebrow-pip">◇</span> The Sacred Rite of Knowledge <span class="eyebrow-pip">◇</span>
+            </div>
+            <h1 class="codex-title" style=${{ fontSize: 'clamp(2.4rem, 6vw, 3.8rem)', margin: '14px 0 18px' }}>
+              Trial of the Ancestors
+            </h1>
+            <p class="codex-lead" style=${{ maxWidth: 680, margin: '0 auto 28px' }}>
+              Ten ancient riddles whispered across generations. Meet legendary deities, spirits, and mythical creatures,
+              and prove your connection to the living memory of our islands.
+            </p>
+
+            ${best && html`
+              <div class="record-badge" style=${{ margin: '0 auto 24px' }}>
+                <${SparkleIcon} size=${14}/> Personal Best: ${best.score} / ${best.total || 10} (${best.rank}) · ${best.date}
+              </div>
+            `}
+
+            <div class="challenge-stats-grid">
+              <div class="challenge-stat-card">
+                <b>10</b>
+                <span>Ancient Riddles</span>
+              </div>
+              <div class="challenge-stat-card">
+                <b>Self-Paced</b>
+                <span>Untimed Folio</span>
+              </div>
+              <div class="challenge-stat-card">
+                <b>3 Realms</b>
+                <span>Luzon · Visayas · Mindanao</span>
+              </div>
+              <div class="challenge-stat-card">
+                <b>${best ? `${best.percent}%` : '0%'}</b>
+                <span>${best ? 'Best Accuracy' : 'Unclaimed Honor'}</span>
+              </div>
+            </div>
+
+            <div class="challenge-rules-panel">
+              <div class="codex-eyebrow" style=${{ color: 'var(--gold-bright)' }}>
+                <span class="eyebrow-pip">✦</span> The Codex Protocol
+              </div>
+              <div class="challenge-rules-list">
+                <div class="challenge-rule-item">
+                  <span class="challenge-rule-num">1</span>
+                  <span>Read each enigmatic verse and notice the archetypal nature of the spirit.</span>
+                </div>
+                <div class="challenge-rule-item">
+                  <span class="challenge-rule-num">2</span>
+                  <span>Select the matching mythical being from four archival candidates.</span>
+                </div>
+                <div class="challenge-rule-item">
+                  <span class="challenge-rule-num">3</span>
+                  <span>Verify your choice to unveil the sacred illustration and lore dossier.</span>
+                </div>
+              </div>
+            </div>
+
+            <div style=${{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <${Button} variant="primary" size="lg" onClick=${start} icon=${html`<${Arw}/>`}>
+                Begin the Trial
+              <//>
+              <${Button} variant="ghost" size="lg" href="#atlas" icon=${html`<${CompassIcon}/>`}>
+                Study the Atlas First
+              <//>
+            </div>
+          </div>
+        </div>
+      </main>
+    `;
+  }
+
+  /* --------------------------------------------------------------------------
+     SCREEN 2: RESULTS SCREEN
+     -------------------------------------------------------------------------- */
+  if (s === 'done') {
+    const sc = ans.filter(Boolean).length;
+    const rankInfo = getTrialRank(sc);
+    const miss = Q.filter((_, k) => !ans[k]);
+    const accuracy = Math.round((sc / Q.length) * 100);
+
+    return html`
+      <main class="sec" id="main-content">
+        <div class="wrap" style=${{ maxWidth: 960 }}>
+          <div style=${{ textAlign: 'center', marginBottom: 40 }}>
+            <div class="codex-eyebrow">
+              <span class="eyebrow-pip">◇</span> The Rite is Concluded <span class="eyebrow-pip">◇</span>
+            </div>
+            <h1 style=${{ fontSize: 'clamp(2.3rem, 6vw, 3.6rem)', margin: '14px 0 16px' }}>
+              The Stories Live On Through You
+            </h1>
+            <p class="codex-lead" style=${{ maxWidth: 640, margin: '0 auto' }}>
+              Every answer recorded is another step into the sacred tapestry of Philippine oral tradition.
+            </p>
+          </div>
+
+          <div class="results-card">
+            <div class="results-grid">
+              <div class="results-ring-container">
+                <div class="results-ring">
+                  <b>${sc} / 10</b>
+                  <span>${accuracy}% Accuracy</span>
+                </div>
+              </div>
+
+              <div style=${{ flex: 1, minWidth: 260 }}>
+                ${isNewBest && html`
+                  <div class="record-badge">
+                    <${SparkleIcon} size=${14}/> ✦ New Ancestral Record Achieved! ✦
+                  </div>
+                `}
+                <div class="codex-eyebrow" style=${{ color: 'var(--gold-bright)' }}>
+                  ${rankInfo.rank}
+                </div>
+                <h2 style=${{ fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', margin: '6px 0 12px' }}>
+                  ${rankInfo.title}
+                </h2>
+                <p style=${{ color: 'var(--text-secondary)', marginBottom: 20, lineHeight: 1.6 }}>
+                  ${rankInfo.desc}
+                </p>
+
+                <${ProgressBar} value=${sc} max=${10} size="md" label="Trial accuracy"/>
+
+                <div class="rs" style=${{ marginTop: 18 }}>
+                  <span style=${{ color: '#7fd096', fontWeight: 600 }}>
+                    ✓ ${String(sc).padStart(2, '0')} Remembered
+                  </span>
+                  <span style=${{ color: 'var(--gold-bright)', fontWeight: 600 }}>
+                    ◇ ${String(10 - sc).padStart(2, '0')} To Rediscover
+                  </span>
+                  <span style=${{ color: 'var(--text-muted)' }}>
+                    ${accuracy}% Mastery
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style=${{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', margin: '36px 0 54px' }}>
+            <${Button} variant="primary" size="md" onClick=${start} icon=${html`<${Arw}/>`}>
+              Retake the Trial
+            <//>
+            <${Button} variant="ghost" size="md" href="#atlas" icon=${html`<${CompassIcon}/>`}>
+              Explore the Atlas
+            <//>
+            <${Button} variant="outline" size="md" href="#myth-or-fact" icon=${html`<${ScrollIcon}/>`}>
+              Challenge Myth or Fact
+            <//>
+          </div>
+
+          ${miss.length > 0 && html`
+            <div style=${{ marginTop: 40, borderTop: '1px solid var(--line-soft)', paddingTop: 36 }}>
+              <div class="codex-eyebrow">
+                <span class="eyebrow-pip">✦</span> Folios to Revisit
+              </div>
+              <h2 style=${{ margin: '10px 0 20px', fontSize: '1.8rem' }}>
+                Return to the beings behind your missed riddles
+              </h2>
+              <p style=${{ color: 'var(--text-secondary)', marginBottom: 24, fontSize: '0.95rem' }}>
+                Wisdom deepens with reflection. Open their ancestral entries in the archive to master their legends.
+              </p>
+
+              <div class="three" style=${{ marginTop: 0 }}>
+                ${miss.map((m) => {
+                  const x = byName(m.n);
+                  return html`
+                    <a key=${m.n} class="missed-story-card" href=${'#' + prof(x)}>
+                      <img src=${x.img} alt=${x.name} loading="lazy"/>
+                      <div style=${{ flex: 1, minWidth: 0 }}>
+                        <div style=${{ fontSize: '0.72rem', color: 'var(--gold-bright)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                          ${m.c}
+                        </div>
+                        <h3 style=${{ fontSize: '1.25rem', margin: '2px 0 4px', color: 'var(--gold-pale)' }}>
+                          ${x.name}
+                        </h3>
+                        <p style=${{ fontSize: '0.78rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          ${x.tag}
+                        </p>
+                      </div>
+                      <${Arw} size=${16} className="text-gold"/>
+                    </a>
+                  `;
+                })}
+              </div>
+            </div>
+          `}
+        </div>
+      </main>
+    `;
+  }
+
+  /* --------------------------------------------------------------------------
+     SCREEN 3: QUESTION EXPERIENCE
+     -------------------------------------------------------------------------- */
+  return html`
+    <main class="sec" id="main-content">
+      <div class="wrap">
+        <!-- Top Folio Navigation & Progress -->
+        <div class="row" style=${{ alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+          <div style=${{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span class="codex-eyebrow" style=${{ margin: 0 }}>
+              <span class="eyebrow-pip">◇</span> Riddle ${String(i + 1).padStart(2, '0')} of ${String(Q.length).padStart(2, '0')}
+            </span>
+            <${Badge} label=${q.c} variant="gold" size="sm"/>
+          </div>
+          <button class="lnk" style=${{ color: 'var(--text-muted)' }} onClick=${leave} aria-label="Abandon the current trial">
+            Abandon Trial ×
+          </button>
+        </div>
+
+        <${ProgressBar}
+          value=${i + (chk ? 1 : 0)}
+          max=${Q.length}
+          label=${`Question ${i + 1} of ${Q.length}`}
+          size="sm"
+        />
+
+        <div class="qlay" style=${{ marginTop: 32 }}>
+          <!-- Left Column: The Inquiry & Options -->
+          <div>
+            <div style=${{ marginBottom: 24 }}>
+              <span style=${{ fontSize: '0.8rem', color: 'var(--gold-bright)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                Enigma of the Archipelago
+              </span>
+              <h2 style=${{ fontSize: 'clamp(1.6rem, 3.4vw, 2.3rem)', margin: '8px 0 12px', lineHeight: 1.3 }}>
+                ${q.q}
+              </h2>
+              <p style=${{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+                ${chk ? 'Folio unveiled. Review the ancestral lore on the right.' : 'Select the mythical being that answers this verse:'}
+              </p>
+            </div>
+
+            <!-- Multiple Choice Option Buttons -->
+            <div role="radiogroup" aria-label="Answer options">
+              ${q.o.map((o, k) => {
+                const isSelected = sel === k;
+                const isCorrect = k === q.a;
+                let optClass = 'codex-choice';
+                if (!chk && isSelected) optClass += ' selected';
+                if (chk && isCorrect) optClass += ' correct';
+                if (chk && isSelected && !isCorrect) optClass += ' incorrect';
+
+                return html`
+                  <button
+                    key=${k}
+                    type="button"
+                    class=${optClass}
+                    disabled=${chk}
+                    role="radio"
+                    aria-checked=${isSelected}
+                    onClick=${() => setSel(k)}
+                  >
+                    <span class="choice-sigil" aria-hidden="true">${'ABCD'[k]}</span>
+                    <div class="choice-body">
+                      <div class="choice-title">${o}</div>
+                    </div>
+                    <span class="choice-indicator" aria-hidden="true">
+                      ${chk && isCorrect ? '✓' : chk && isSelected && !isCorrect ? '✕' : ''}
+                    </span>
+                  </button>
+                `;
+              })}
+            </div>
+
+            <!-- Action Controls -->
+            <div style=${{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
+              ${!chk ? html`
+                <div style=${{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <${Button}
+                    variant="primary"
+                    size="md"
+                    disabled=${sel === null}
+                    onClick=${check}
+                    icon=${html`<${Arw}/>`}
+                  >
+                    Verify Answer
+                  <//>
+                  <span style=${{ fontSize: '0.82rem', color: sel === null ? 'var(--text-muted)' : 'var(--gold-bright)' }}>
+                    ${sel === null ? 'Select an answer to reveal the codex' : 'Ready to verify your answer'}
+                  </span>
+                </div>
+              ` : html`
+                <div class=${'codex-verdict-banner ' + (ans[i] ? 'correct' : 'incorrect')}>
+                  <span>${ans[i] ? '✓' : '✕'}</span>
+                  <span>
+                    ${ans[i] ? 'Well remembered! The ancestral memory is preserved.' : 'The mists misled you this time. Discover the truth on the right.'}
+                  </span>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Right Column: Codex Reveal Dossier -->
+          <div aria-live="polite">
+            ${!chk ? html`
+              <div class="codex-dossier-card">
+                <div class="codex-dossier-media">
+                  <img src=${heroImg} alt="Ancient manuscripts" loading="lazy"/>
+                </div>
+                <div class="codex-dossier-content">
+                  <div class="codex-eyebrow">
+                    <span class="eyebrow-pip">◇</span> The Scribe's Counsel
+                  </div>
+                  <h3 style=${{ fontSize: '1.4rem', color: 'var(--gold-pale)' }}>
+                    Listen closely to the old stories.
+                  </h3>
+                  <p style=${{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                    Each riddle echoes a being honored, feared, or whispered of by our ancestors.
+                    Consider the elemental domain and islands where this being was first known.
+                  </p>
+                  <div class="citation-box" style=${{ marginTop: 'auto' }}>
+                    <div class="citation-box-header">
+                      <${ScrollIcon} size=${12}/> Codex Insight
+                    </div>
+                    Verifying your answer will unveil the creature's portrait, island origins, and authentic folkloric narrative.
+                  </div>
+                </div>
+              </div>
+            ` : html`
+              <div class="codex-dossier-card">
+                <div class="codex-dossier-media">
+                  <img src=${en.img} alt=${en.name} loading="lazy"/>
+                  <div class="codex-dossier-badge-overlay">
+                    <${Badge} label=${en.arc || 'Folklore'} variant=${en.arc || 'gold'} size="sm"/>
+                    <${Badge} label=${en.isl || 'Archipelago'} variant="default" size="sm"/>
+                  </div>
+                </div>
+                <div class="codex-dossier-content">
+                  <div>
+                    <div class="codex-eyebrow" style=${{ color: ans[i] ? '#7fd096' : 'var(--gold-bright)' }}>
+                      ${ans[i] ? '✓ Memory Honored' : '◇ Archival Revelation'}
+                    </div>
+                    <h3 style=${{ fontSize: '1.6rem', margin: '4px 0 2px', color: 'var(--gold-pale)' }}>
+                      ${en.name}
+                    </h3>
+                    <div style=${{ fontSize: '0.85rem', color: 'var(--gold-bright)', marginBottom: 12 }}>
+                      The answer is ${q.o[q.a]}
+                    </div>
+                  </div>
+
+                  <p style=${{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+                    ${q.x}
+                  </p>
+
+                  <div style=${{ marginTop: 'auto', paddingTop: 16, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                    <a class="lnk" href=${'#' + prof(en)} style=${{ alignSelf: 'flex-start' }}>
+                      Read the full ${en.name} record in the Atlas →
+                    </a>
+
+                    <${Button} variant="primary" size="md" onClick=${next} icon=${html`<${Arw}/>`}>
+                      ${i === Q.length - 1 ? 'View Final Results' : 'Next Question'}
+                    <//>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      </div>
+    </main>
+  `;
 }
