@@ -328,10 +328,10 @@ export function Trial() {
      SCREEN 3: QUESTION EXPERIENCE
      -------------------------------------------------------------------------- */
   return html`
-    <main class="sec" id="main-content">
+    <main class="sec" id="main-content" style=${{ paddingTop: 'clamp(16px, 2.5vw, 28px)', paddingBottom: 'clamp(24px, 3.5vw, 40px)' }}>
       <div class="wrap">
         <!-- Top Folio Navigation & Progress -->
-        <div class="row" style=${{ alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+        <div class="row" style=${{ alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
           <div style=${{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span class="codex-eyebrow" style=${{ margin: 0 }}>
               <span class="eyebrow-pip">◇</span> Riddle ${String(i + 1).padStart(2, '0')} of ${String(Q.length).padStart(2, '0')}
@@ -350,17 +350,17 @@ export function Trial() {
           size="sm"
         />
 
-        <div class="qlay" style=${{ marginTop: 32 }}>
+        <div class="qlay">
           <!-- Left Column: The Inquiry & Options -->
           <div>
-            <div style=${{ marginBottom: 24 }}>
-              <span style=${{ fontSize: '0.8rem', color: 'var(--gold-bright)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+            <div style=${{ marginBottom: 14 }}>
+              <span style=${{ fontSize: '0.78rem', color: 'var(--gold-bright)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 Enigma of the Archipelago
               </span>
-              <h2 style=${{ fontSize: 'clamp(1.6rem, 3.4vw, 2.3rem)', margin: '8px 0 12px', lineHeight: 1.3 }}>
+              <h2 style=${{ fontSize: 'clamp(1.38rem, 2.5vw, 1.92rem)', margin: '6px 0 8px', lineHeight: 1.25 }}>
                 ${q.q}
               </h2>
-              <p style=${{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+              <p style=${{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
                 ${chk ? 'Folio unveiled. Review the ancestral lore on the right.' : 'Select the mythical being that answers this verse:'}
               </p>
             </div>
@@ -398,7 +398,7 @@ export function Trial() {
             </div>
 
             <!-- Action Controls -->
-            <div style=${{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style=${{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
               ${!chk ? html`
                 <div style=${{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
                   <${Button}

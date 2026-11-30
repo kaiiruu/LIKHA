@@ -129,7 +129,7 @@ export function Disc({ fav = [], seen = [], tog }) {
 
         <!-- TAB 1: ALL / TAB 2: UNEARTHED -->
         ${(tab === 'all' || tab === 'unearthed') && html`
-          <section style=${{ marginBottom: 56 }} aria-labelledby="unearthed-heading">
+          <section style=${{ marginBottom: 36 }} aria-labelledby="unearthed-heading">
             <div class="row" style=${{ alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 20 }}>
               <div>
                 <div class="codex-eyebrow">
@@ -171,7 +171,7 @@ export function Disc({ fav = [], seen = [], tog }) {
 
         <!-- TAB 1: ALL / TAB 3: TREASURED LEGENDS -->
         ${(tab === 'all' || tab === 'treasured') && html`
-          <section style=${{ marginBottom: 56 }} aria-labelledby="treasured-heading">
+          <section style=${{ marginBottom: 36 }} aria-labelledby="treasured-heading">
             <div class="row" style=${{ alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 20 }}>
               <div>
                 <div class="codex-eyebrow">

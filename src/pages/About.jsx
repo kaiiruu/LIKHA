@@ -7,7 +7,7 @@ export function About() {
   return html`
     <main id="main-content">
       <!-- Atmospheric Hero Header -->
-      <section class="hero sm about-hero" style=${{ minHeight: '48vh', display: 'flex', alignItems: 'center' }}>
+      <section class="hero sm about-hero">
         <video
           class="hero-bg"
           autoPlay
@@ -46,7 +46,7 @@ export function About() {
         </div>
       </section>
 
-      <section class="sec" style=${{ paddingTop: 56 }}>
+      <section class="sec" style=${{ paddingTop: 32 }}>
         <div class="wrap">
 
           <!-- Section 1: The Archive, Reimagined -->
@@ -75,8 +75,8 @@ export function About() {
           <${Divider} className="my-10"/>
 
           <!-- Section 2: Why Philippine Mythology Matters -->
-          <div style=${{ margin: '56px 0' }}>
-            <div style=${{ textAlign: 'center', maxWidth: 760, margin: '0 auto 40px' }}>
+          <div style=${{ margin: '32px 0' }}>
+            <div style=${{ textAlign: 'center', maxWidth: 760, margin: '0 auto 24px' }}>
               <div class="codex-eyebrow">
                 <span class="eyebrow-pip">◇</span> Cultural Memory <span class="eyebrow-pip">◇</span>
               </div>
@@ -139,12 +139,12 @@ export function About() {
           <${Divider} className="my-10"/>
 
           <!-- Section 3: How We Tell the Stories -->
-          <div style=${{ margin: '56px 0' }}>
+          <div style=${{ margin: '32px 0' }}>
             <div class="codex-eyebrow">
               <span class="eyebrow-pip">◈</span> Archival Methodology
             </div>
 
-            <h2 style=${{ fontSize: 'clamp(2rem, 4.5vw, 2.8rem)', margin: '10px 0 32px' }}>
+            <h2 style=${{ fontSize: 'clamp(2rem, 4.5vw, 2.8rem)', margin: '10px 0 20px' }}>
               Curiosity, with care.
             </h2>
 
@@ -239,7 +239,7 @@ export function About() {
           </div>
 
           <!-- Bottom Call to Action -->
-          <div style=${{ textAlign: 'center', margin: '72px 0 32px' }}>
+          <div style=${{ textAlign: 'center', margin: '40px 0 18px' }}>
             <h2 style=${{ fontSize: 'clamp(2rem, 4.5vw, 2.6rem)', margin: '0 0 14px' }}>
               Begin your archival voyage.
             </h2>

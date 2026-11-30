@@ -112,9 +112,9 @@ export function Home({fav,tog}){
 
   return html`<main>
   <section class="hero"><video class="hero-bg" ref=${videoRef} src=${heroVideo} poster=${heroImg} autoPlay muted loop playsInline preload="auto" aria-hidden="true"></video><div class="wrap"><div class="eb">Old stories. Living culture.</div>
-    <h1 style=${{margin:'18px 0 22px'}}>Every legend<br/>holds a mystery.</h1>
+    <h1 style=${{margin:'12px 0 14px'}}>Every legend<br/>holds a mystery.</h1>
     <p class="lead">Enter a world of forest guardians, moon devourers, and stories passed from one generation to the next.</p>
-    <a class="btn" style=${{marginTop:32}} href="#atlas">Explore the archive <${Arw}/></a></div><div class="dia" aria-hidden="true">${'◇ '.repeat(60)}</div></section>
+    <a class="btn" style=${{marginTop:22}} href="#atlas">Explore the archive <${Arw}/></a></div><div class="dia" aria-hidden="true">${'◇ '.repeat(60)}</div></section>
   <section class="sec"><div class="wrap">
     <div class="row"><div><h2>Featured legends</h2><p class="lead" style=${{marginTop:8}}>Meet the keepers of forests, skies, and everything in between.</p></div>
       <div class="ra" style=${{textAlign:'right'}}><div class="arrows"><button type="button" aria-label="Previous legends" onClick=${()=>nudge(1)}>‹</button><span class="featured-counter" style=${{fontSize:'.75rem'}}>${activeIdx+1} / ${E.length}</span><button type="button" aria-label="Next legends" onClick=${()=>nudge(-1)}>›</button></div><a class="lnk" href="#atlas" style=${{display:'block',marginTop:10}}>View all →</a></div></div>

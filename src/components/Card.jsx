@@ -67,12 +67,16 @@ export function Card({ e, fav, tog, onBookmark }) {
 
     card.style.setProperty('--tilt-x', `${rotX}deg`);
     card.style.setProperty('--tilt-y', `${rotY}deg`);
+    card.style.setProperty('--glare-x', `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty('--glare-y', `${(y * 100).toFixed(1)}%`);
+    card.style.setProperty('--glare-opacity', '0.85');
   };
 
   const handleMouseLeave = (evt) => {
     const card = evt.currentTarget;
     card.style.setProperty('--tilt-x', '0deg');
     card.style.setProperty('--tilt-y', '0deg');
+    card.style.setProperty('--glare-opacity', '0');
   };
 
   const handleKeyDown = (evt) => {
@@ -183,6 +187,9 @@ export function Card({ e, fav, tog, onBookmark }) {
 
       <!-- Subtle Aged Texture Vignette Layer -->
       <div class="card-patina" aria-hidden="true"></div>
+
+      <!-- Dynamic Cursor-Following Foil Glow Layer -->
+      <div class="card-foil" aria-hidden="true"></div>
     </article>
   `;
 }

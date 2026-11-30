@@ -759,10 +759,10 @@ export function Myth({ r = 'myth-or-fact' }) {
   }
 
   return html`
-    <main class="sec" id="main-content">
+    <main class="sec" id="main-content" style=${{ paddingTop: 'clamp(16px, 2.5vw, 28px)', paddingBottom: 'clamp(24px, 3.5vw, 40px)' }}>
       <div class="wrap">
         <!-- Top Dossier Navigation & Progress -->
-        <div class="row" style=${{ alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+        <div class="row" style=${{ alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
           <div style=${{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <${Badge} label=${`${activeLevelLabel} · ${activeLevel.passPercent}%+ to pass`} variant="gold" size="sm"/>
             <span class="codex-eyebrow" style=${{ margin: 0 }}>
@@ -782,11 +782,11 @@ export function Myth({ r = 'myth-or-fact' }) {
           size="sm"
         />
 
-        <div class="qlay" style=${{ marginTop: 32 }}>
+        <div class="qlay">
           <!-- Left Column: The Statement & 3 Classification Choices -->
           <div>
             <div class="myth-claim-card">
-              <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6, gap: 10, flexWrap: 'wrap' }}>
+              <div style=${{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4, gap: 10, flexWrap: 'wrap' }}>
                 <span style=${{ fontSize: '0.75rem', color: 'var(--gold-bright)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                   Archival Lore Statement · ${m.n}
                 </span>
@@ -797,7 +797,7 @@ export function Myth({ r = 'myth-or-fact' }) {
               </div>
             </div>
 
-            <div style=${{ marginBottom: 14 }}>
+            <div style=${{ marginBottom: 10 }}>
               <span class="codex-eyebrow" style=${{ color: 'var(--gold-bright)', fontSize: '0.8rem' }}>
                 ${rv ? 'Archival Classification Record' : 'How would you classify this statement?'}
               </span>
@@ -837,7 +837,7 @@ export function Myth({ r = 'myth-or-fact' }) {
             </div>
 
             <!-- Action Controls -->
-            <div style=${{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style=${{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
               ${!rv ? html`
                 <div style=${{ display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }}>
                   <${Button}
