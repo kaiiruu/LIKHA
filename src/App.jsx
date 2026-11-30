@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { html } from './lib/html.js';
 import { ST, SV } from './lib/storage.js';
 import { E } from './data/entries.js';
-import { go } from './lib/nav.js';
 import { initReveal } from './lib/reveal.js';
 import { Header } from './components/Header.jsx';
 import { Footer } from './components/Footer.jsx';
@@ -41,7 +40,6 @@ export default function App(){
   useEffect(()=>SV('likha-fav',fav),[fav]);useEffect(()=>SV('likha-seen',seen),[seen]);
   const tog=i=>setFav(f=>f.includes(i)?f.filter(x=>x!==i):[...f,i]);
   const see=i=>setSeen(s=>s[s.length-1]===i?s:[...s.filter(x=>x!==i),i]);
-  const search=v=>{setF({q:v,cat:'All entries',reg:'All'});if(R()==='atlas')window.scrollTo(0,0);else go('atlas')};
   let pg;
   if (r.startsWith('profile-')) {
     const slug = r.replace('profile-', '').toLowerCase();
@@ -50,14 +48,14 @@ export default function App(){
   }
   else if(r==='atlas')pg=html`<${Atlas} F=${F} setF=${setF} fav=${fav} tog=${tog}/>`;
   else if(r==='trial')pg=html`<${Trial}/>`;
-  else if(r==='myth-or-fact')pg=html`<${Myth}/>`;
+  else if(r==='myth-or-fact'||r.startsWith('myth-or-fact/')||r.startsWith('myth-or-fact?'))pg=html`<${Myth} r=${r}/>`;
   else if(r==='favorites')pg=html`<${Favs} fav=${fav} tog=${tog}/>`;
   else if(r==='my-discoveries')pg=html`<${Disc} fav=${fav} seen=${seen} tog=${tog}/>`;
   else if(r==='about-us')pg=html`<${About}/>`;
   else pg=html`<${Home} fav=${fav} tog=${tog}/>`;
   return html`
     <div class="codex-backdrop" aria-hidden="true"><${Scene}/></div>
-    <${Header} r=${r} onSearch=${search}/>
+    <${Header} r=${r}/>
     <div class=${'page' + (out ? ' out' : '')} key=${r}>${pg}<${Footer}/></div>
   `;
 }

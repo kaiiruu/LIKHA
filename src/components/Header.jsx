@@ -1,23 +1,19 @@
 import { useState } from 'react';
 import { html } from '../lib/html.js';
-import { Sun, Mag } from './Icons.jsx';
+import { Sun } from './Icons.jsx';
 import { NAV } from '../lib/nav.js';
 
-export function Header({ r, onSearch }) {
+export function Header({ r }) {
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
+
+  // About Us is accessible via the footer; omit it from the top navigation bar
+  const headerNav = NAV.filter(([path]) => path !== 'about-us');
 
   const isActive = (path) =>
     r === path ||
     (path === 'atlas' && r.startsWith('profile')) ||
+    (path === 'myth-or-fact' && (r.startsWith('myth-or-fact/') || r.startsWith('myth-or-fact?'))) ||
     (path === 'my-discoveries' && r === 'favorites');
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSearch(query);
-    setQuery('');
-    setOpen(false);
-  };
 
   return html`
     <header class=${'hd' + (open ? ' open' : '')}>
@@ -46,7 +42,7 @@ export function Header({ r, onSearch }) {
 
         <!-- Main Codex Navigation -->
         <nav class="nav" onClick=${() => setOpen(false)}>
-          ${NAV.map(
+          ${headerNav.map(
             ([path, title]) => html`
               <a
                 key=${path}
@@ -61,19 +57,27 @@ export function Header({ r, onSearch }) {
           )}
         </nav>
 
-        <!-- Archive Search Bar -->
-        <form class="srch" onSubmit=${handleSubmit} role="search">
-          <span class="srch-icon" aria-hidden="true"><${Mag} size=${16}/></span>
-          <input
-            value=${query}
-            onInput=${(e) => setQuery(e.target.value)}
-            placeholder="Search legends, spirits..."
-            aria-label="Search the mythology archive"
-          />
-          <button type="submit" class="srch-submit" aria-label="Submit search">
-            <span class="srch-kbd" aria-hidden="true">↵</span>
-          </button>
-        </form>
+        <!-- Subtle Gold Greek Key Ornamental Accent -->
+        <div class="hd-ornament" aria-hidden="true">
+          <span class="hd-ornament-rule"></span>
+          <svg
+            class="hd-ornament-key"
+            viewBox="0 0 96 18"
+            width="96"
+            height="18"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 14H14V4H6V10H10M18 14H30V4H22V10H26M34 14H46V4H38V10H42M50 14H62V4H54V10H58M66 14H78V4H70V10H74M82 14H94V4H86V10H90"
+              stroke="currentColor"
+              stroke-width="1.35"
+              stroke-linecap="square"
+              stroke-linejoin="miter"
+            />
+          </svg>
+          <span class="hd-ornament-diamond">◆</span>
+        </div>
       </div>
     </header>
   `;

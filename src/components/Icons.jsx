@@ -128,3 +128,12 @@ export const DiamondGlyph = ({ size = 14, className = '' }) => html`
     <circle cx="12" cy="12" r="3" fill="var(--codex-deepest, #07130E)"/>
   </svg>
 `;
+
+// Archival Lock Icon (Stage Progression)
+export const LockIcon = ({ size = 16, className = '' }) => html`
+  <svg class=${className} width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="4" y="11" width="16" height="10" rx="2"/>
+    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+  </svg>
+`;

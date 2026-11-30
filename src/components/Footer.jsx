@@ -3,6 +3,11 @@ import { Sun, DiamondGlyph } from './Icons.jsx';
 import { NAV } from '../lib/nav.js';
 
 export function Footer() {
+  // Omit "The trial" and "Myth or Fact" from the footer navigation links
+  const footerNav = NAV.slice(1).filter(
+    ([path]) => path !== 'trial' && path !== 'myth-or-fact'
+  );
+
   return html`
     <footer class="ft">
       <!-- Ornamental codex divider rule -->
@@ -32,7 +37,7 @@ export function Footer() {
           <div class="ft-nav-group">
             <div class="ft-col-title">Archive Sections</div>
             <nav class="ft-nav">
-              ${NAV.slice(1).map(
+              ${footerNav.map(
                 ([path, title]) => html`
                   <a key=${path} href=${'#' + path}>
                     <span class="ft-bullet" aria-hidden="true">◇</span>

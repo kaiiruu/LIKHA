@@ -37,19 +37,32 @@ const getTrialRank = (sc) => {
   };
 };
 
+const shuffleQuestions = (questions) => {
+  const shuffled = [...questions];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+};
+
 export function Trial() {
   const [s, setS] = useState('intro'); // 'intro' | 'quiz' | 'done'
   const [i, setI] = useState(0);
+  const [trialQuestions, setTrialQuestions] = useState(Q);
   const [sel, setSel] = useState(null);
   const [chk, setChk] = useState(false);
   const [ans, setAns] = useState([]);
   const [best, setBest] = useState(() => ST('likha-trial-best', null));
   const [isNewBest, setIsNewBest] = useState(false);
 
-  const q = Q[i];
+  const q = trialQuestions[i];
   const en = byName(q.n);
 
   const start = () => {
+    setTrialQuestions(shuffleQuestions(Q));
     setS('quiz');
     setI(0);
     setSel(null);
@@ -198,7 +211,7 @@ export function Trial() {
   if (s === 'done') {
     const sc = ans.filter(Boolean).length;
     const rankInfo = getTrialRank(sc);
-    const miss = Q.filter((_, k) => !ans[k]);
+    const miss = trialQuestions.filter((_, k) => !ans[k]);
     const accuracy = Math.round((sc / Q.length) * 100);
 
     return html`
